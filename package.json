@@ -1,0 +1,56 @@
+{
+  "name": "prefer-preview-markdown",
+  "displayName": "Prefer Preview Markdown",
+  "description": "Opens markdown files in preview mode by default. Toggle to edit mode per-file with a button in the editor title bar.",
+  "version": "0.0.1",
+  "publisher": "HugoMcPhee",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HugoMcPhee/prefer-preview-markdown"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownPreviewDefault.editMode",
+        "title": "Edit Markdown Source",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "markdownPreviewDefault.previewMode",
+        "title": "Back to Preview",
+        "icon": "$(eye-closed)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "markdownPreviewDefault.editMode",
+          "when": "activeCustomEditorId == 'vscode.markdown.preview.editor'",
+          "group": "navigation"
+        },
+        {
+          "command": "markdownPreviewDefault.previewMode",
+          "when": "editorLangId == 'markdown' && resourceScheme == 'file'",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.0"
+  }
+}
